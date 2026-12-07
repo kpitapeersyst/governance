@@ -1,0 +1,19 @@
+{
+  "messages": [
+    {
+      "@type": "/cosmos.upgrade.v1beta1.MsgSoftwareUpgrade",
+      "authority": "ethm10d07y265gmmuvt4z0w9aw880jnsr700jpva843",
+      "plan": {
+        "name": "v11.5.0",
+        "info": "{\"binaries\":{\"linux/amd64\":\"https://github.com/xrplevm/node/releases/download/v11.5.0/node_11.5.0_Linux_amd64.tar.gz\",\"linux/arm64\":\"https://github.com/xrplevm/node/releases/download/v11.5.0/node_11.5.0_Linux_arm64.tar.gz\"}}",
+        "time": "0001-01-01T00:00:00Z",
+        "height": "10500000",
+        "upgraded_client_state": null
+      }
+    }
+  ],
+  "metadata": "ipfs://CID",
+  "deposit": "1000000000000000000000axrp",
+  "title": "Test missing checksums",
+  "summary": "Test proposal without checksums in binary URLs."
+}
