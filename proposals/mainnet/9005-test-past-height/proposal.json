@@ -1,0 +1,19 @@
+{
+  "messages": [
+    {
+      "@type": "/cosmos.upgrade.v1beta1.MsgSoftwareUpgrade",
+      "authority": "ethm10d07y265gmmuvt4z0w9aw880jnsr700jpva843",
+      "plan": {
+        "name": "v11.5.0",
+        "info": "{\"binaries\":{\"linux/amd64\":\"https://github.com/xrplevm/node/releases/download/v11.5.0/node_11.5.0_Linux_amd64.tar.gz?checksum=sha256:29f9a0e7e3e2e72e680a84965c0e250a28658e856ec409f2dcc84d496cf50a7b\"}}",
+        "time": "0001-01-01T00:00:00Z",
+        "height": "8000000",
+        "upgraded_client_state": null
+      }
+    }
+  ],
+  "metadata": "ipfs://CID",
+  "deposit": "1000000000000000000000axrp",
+  "title": "Test past height",
+  "summary": "Test proposal with target height in the past."
+}
