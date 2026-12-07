@@ -1,0 +1,49 @@
+name: Check upgrade proposal
+
+on:
+  pull_request:
+    paths:
+      - 'proposals/*/*/proposal.json'
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: check-upgrade-proposal-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Validate upgrade proposal
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Check upgrade proposals
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          mapfile -t files < <(
+            git diff --name-only --diff-filter=AM "${BASE_SHA}...${HEAD_SHA}" -- 'proposals/*/*/proposal.json'
+          )
+          (( ${#files[@]} == 0 )) && exit 0
+
+          set +e
+          python3 .github/scripts/check_upgrade_proposal.py --out report.md "${files[@]}"
+          status=$?
+          set -e
+
+          if [[ -s report.md ]]; then
+            cat report.md >> "$GITHUB_STEP_SUMMARY"
+            gh pr comment "$PR_NUMBER" --edit-last --create-if-none --body-file report.md
+          fi
+          exit "$status"
